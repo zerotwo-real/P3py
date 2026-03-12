@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>p3py | Profile</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=New+Rocker&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="enter-screen" aria-hidden="false">
+        <p class="enter-text">[ Click anywhere to enter ]</p>
+    </div>
+
+    <button id="mute-btn" class="corner-btn" aria-label="Toggle Audio">
+        <svg id="icon-volume-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+        <svg id="icon-volume-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+        </svg>
+    </button>
+
+    <div id="view-counter" class="view-counter">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+            <circle cx="12" cy="12" r="3"></circle>
+        </svg>
+        <span id="view-count">...</span>
+    </div>
+
+    <video id="bg-video" autoplay loop muted playsinline>
+        <source src="video.mp4" type="video/mp4">
+    </video>
+    
+    <div id="bg-overlay"></div>
+    <div id="snow-container"></div>
+
+    <main class="profile-container">
+        <div class="glass-card">
+            
+            <div class="avatar-wrapper">
+                <div class="glowing-ring"></div>
+                
+                <div class="avatar-inner">
+                    <img src="avatar.png" alt="p3py Avatar" class="avatar">
+                </div>
+                
+                <img src="avatar_deco.png" alt="" class="avatar-deco">
+                
+                <div class="status-indicator">
+                    <div class="dnd-icon"></div>
+                </div>
+            </div>
+            
+            <div class="name-container">
+                <h1 class="username">p3py</h1>
+                <div class="badges">
+                    <div class="badge" title="Early Supporter">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path>
+                        </svg>
+                    </div>
+                    <div class="badge" title="Developer">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="16 18 22 12 16 6"></polyline>
+                            <polyline points="8 6 2 12 8 18"></polyline>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <p class="bio" data-text="Trusted Seller | Rip Notron"></p>
+            
+            <div class="location">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+                <span>Germany</span>
+            </div>
+
+            <div class="social-icons">
+                <a href="https://discord.gg/rexx" class="icon" aria-label="Discord" target="_blank">
+                   <svg viewBox="0 0 24 24" fill="currentColor">
+                       <path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/>
+                   </svg>
+                </a>
+                
+                <a href="https://open.spotify.com/user/31rihuhgcshvyfzptnjiohbt7oqe?si=A7W9ZqhVRxeIRaioYT9fGQ" class="icon" aria-label="Spotify" target="_blank">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15.001 10.62 18.72 12.9c.36.181.54.84.24 1.14zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.6.18-1.2.72-1.38 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.239.54-.959.72-1.56.3z"/>
+                    </svg>
+                </a>
+                
+                <a href="https://www.roblox.com/users/4514836632/profile" class="icon" aria-label="Roblox" target="_blank">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M18.926 23.998L0 18.892l5.074-18.89 18.926 5.106-5.074 18.89zm-8.878-12.722a2.33 2.33 0 101.206 4.5 2.33 2.33 0 00-1.206-4.5z"/>
+                    </svg>
+                </a>
+                
+                <a href="https://p3py.mysellauth.com/" class="icon" aria-label="Shop" target="_blank">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M22 6.5L17.5 11 12 2.5 6.5 11 2 6.5l3 13.5h14l3-13.5z"/>
+                    </svg>
+                </a>
+            </div>
+
+            <div class="crypto-pill" data-address="ltc1qahgwu53apv9pqq9pnnn2yz5y2fe80mlxaaydmr">
+                <div class="crypto-icon">
+                    <svg viewBox="0 0 32 32" fill="currentColor">
+                        <path d="M11.696 24.32l2.624-10.704-2.832.784.656-2.656 2.848-.784 1.024-4.224h3.76l-1.04 4.224 3.024-.832-.656 2.656-3.04.848-1.856 7.6h7.68l-.832 3.088h-11.36z"></path>
+                        <circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="2"></circle>
+                    </svg>
+                </div>
+                <span class="crypto-text">LTC: ltc1qahg...aydmr</span>
+                <div class="copy-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="bots-section">
+                <h2 class="bots-title">My Projects</h2>
+                <div class="bots-container">
+                    
+                    <a href="#" class="bot-card" data-bot="rexx">
+                        <div class="bot-avatar">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="11" width="18" height="10" rx="2"></rect>
+                                <circle cx="12" cy="5" r="2"></circle>
+                                <path d="M12 7v4"></path>
+                                <line x1="8" y1="16" x2="8" y2="16"></line>
+                                <line x1="16" y1="16" x2="16" y2="16"></line>
+                            </svg>
+                        </div>
+                        <div class="bot-info">
+                            <h3 class="bot-name">Rexx</h3>
+                            <p class="bot-desc">Multi-Purpose Discord Bot.</p>
+                        </div>
+                    </a>
+
+                    <a href="#" class="bot-card" data-bot="nero">
+                        <div class="bot-avatar" style="color: var(--accent-glow-2)">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polygon points="10 8 16 12 10 16 10 8"></polygon>
+                            </svg>
+                        </div>
+                        <div class="bot-info">
+                            <h3 class="bot-name">Nero</h3>
+                            <p class="bot-desc">Litecoin Gambling Bot.</p>
+                        </div>
+                    </a>
+
+                </div>
+            </div>
+            
+            <div class="contact-section">
+                <a href="https://discord.gg/rexx" class="contact-btn" target="_blank">Contact</a>
+                <p class="contact-text">Dm p3py on Discord to Order Bots</p>
+            </div>
+            
+        </div>
+    </main>
+
+    <div id="cursor-dot"></div>
+    <div id="cursor-outline"></div>
+
+    <div id="bot-modal" class="modal-overlay">
+        <div class="modal-content glass-card">
+            <button id="close-modal" class="close-btn" aria-label="Close">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+            <div id="modal-body" class="modal-body">
+                <!-- Data will be injected here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
